@@ -2,7 +2,9 @@ package cesur.dam.clinicaveterinaria.controlador;
 
 import cesur.dam.clinicaveterinaria.datos.DAO;
 import cesur.dam.clinicaveterinaria.modelo.Mascota;
+import cesur.dam.clinicaveterinaria.modelo.Visita;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.ListChangeListener;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,12 +12,14 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.TreeMap;
 
 public class PrincipalControlador implements Initializable {
 
@@ -31,6 +35,10 @@ public class PrincipalControlador implements Initializable {
     private TextField txtBuscar;
     @FXML
     private ChoiceBox<String> choiceEspecie;
+    @FXML
+    private Label lblEspecies;
+    @FXML
+    private Label lblFacturado;
 
     private DAO<Mascota> mascotaDAO;
     private FilteredList<Mascota> filtradas;
@@ -43,6 +51,8 @@ public class PrincipalControlador implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         cargarListado();
         prepararBusqueda();
+        actualizarResumen();
+        mascotaDAO.findAll().addListener((ListChangeListener<Mascota>) cambio -> actualizarResumen());
     }
 
     private void cargarListado() {
@@ -65,6 +75,23 @@ public class PrincipalControlador implements Initializable {
         String especie = choiceEspecie.getValue();
         filtradas.setPredicate(mascota -> mascota.getNombre().toLowerCase().contains(texto)
                 && (especie.equals("Todas") || mascota.getEspecie().equals(especie)));
+    }
+
+    private void actualizarResumen() {
+        TreeMap<String, Integer> porEspecie = new TreeMap<>();
+        double totalFacturado = 0;
+        for (Mascota mascota : mascotaDAO.findAll()) {
+            porEspecie.put(mascota.getEspecie(), porEspecie.getOrDefault(mascota.getEspecie(), 0) + 1);
+            for (Visita visita : mascota.getVisitas()) {
+                totalFacturado += visita.getImporte();
+            }
+        }
+        String texto = "";
+        for (String especie : porEspecie.keySet()) {
+            texto += especie + ": " + porEspecie.get(especie) + "     ";
+        }
+        lblEspecies.setText(texto);
+        lblFacturado.setText(String.format("Total facturado: %.2f €", totalFacturado));
     }
 
     @FXML
