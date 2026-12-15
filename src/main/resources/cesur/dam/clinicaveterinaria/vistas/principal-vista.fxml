@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -33,6 +35,12 @@
       <VBox spacing="12.0" BorderPane.alignment="CENTER">
          <children>
             <Label styleClass="titulo" text="Listado de mascotas" />
+            <HBox spacing="10.0">
+               <children>
+                  <TextField fx:id="txtBuscar" promptText="Buscar por nombre..." HBox.hgrow="ALWAYS" />
+                  <ChoiceBox fx:id="choiceEspecie" prefWidth="160.0" />
+               </children>
+            </HBox>
             <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
               <columns>
                 <TableColumn fx:id="cNombre" prefWidth="200.0" text="Nombre" />
