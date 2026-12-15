@@ -54,6 +54,7 @@
             </TableView>
             <HBox alignment="CENTER_RIGHT" spacing="10.0">
                <children>
+                  <Button mnemonicParsing="false" onAction="#verHistorial" styleClass="boton-principal" text="Ver historial" />
                   <Button mnemonicParsing="false" onAction="#eliminarMascota" styleClass="boton-destacado" text="Eliminar" />
                   <Button mnemonicParsing="false" onAction="#nuevaMascota" styleClass="boton-principal" text="Alta de mascota" />
                </children>

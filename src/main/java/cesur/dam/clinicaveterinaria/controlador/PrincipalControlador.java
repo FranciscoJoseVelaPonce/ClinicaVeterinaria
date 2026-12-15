@@ -1,5 +1,6 @@
 package cesur.dam.clinicaveterinaria.controlador;
 
+import cesur.dam.clinicaveterinaria.comun.ContextoApp;
 import cesur.dam.clinicaveterinaria.comun.Navegador;
 import cesur.dam.clinicaveterinaria.datos.DAO;
 import cesur.dam.clinicaveterinaria.modelo.Mascota;
@@ -93,6 +94,20 @@ public class PrincipalControlador implements Initializable {
         }
         lblEspecies.setText(texto);
         lblFacturado.setText(String.format("Total facturado: %.2f €", totalFacturado));
+    }
+
+    @FXML
+    public void verHistorial(ActionEvent actionEvent) {
+        Mascota mascota = tabla.getSelectionModel().getSelectedItem();
+        if (mascota == null) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING, "Selecciona primero una mascota de la lista.");
+            aviso.initOwner(tabla.getScene().getWindow());
+            aviso.showAndWait();
+            return;
+        }
+        ContextoApp.getInstance().put("mascota", mascota);
+        Navegador.abrirVentana("ficha-vista.fxml", "Ficha de " + mascota.getNombre());
+        actualizarResumen();
     }
 
     @FXML

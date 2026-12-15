@@ -2,6 +2,7 @@ package cesur.dam.clinicaveterinaria.comun;
 
 import cesur.dam.clinicaveterinaria.ClinicaAplicacion;
 import cesur.dam.clinicaveterinaria.controlador.AltaControlador;
+import cesur.dam.clinicaveterinaria.controlador.FichaControlador;
 import cesur.dam.clinicaveterinaria.controlador.PrincipalControlador;
 import cesur.dam.clinicaveterinaria.datos.MascotaDAO;
 import javafx.fxml.FXMLLoader;
@@ -47,6 +48,7 @@ public class Navegador {
             switch (fxml) {
                 case "principal-vista.fxml": return new PrincipalControlador(mascotaDAO);
                 case "alta-vista.fxml": return new AltaControlador(mascotaDAO);
+                case "ficha-vista.fxml": return new FichaControlador(mascotaDAO);
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
         });
