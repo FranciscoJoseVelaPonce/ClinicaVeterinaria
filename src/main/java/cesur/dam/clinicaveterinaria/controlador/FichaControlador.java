@@ -57,6 +57,10 @@ public class FichaControlador implements Initializable {
     private TextField txtImporte;
     @FXML
     private Label lblErrorVisita;
+    @FXML
+    private Label lblNumVisitas;
+    @FXML
+    private Label lblCosteTotal;
 
     private MascotaDAO mascotaDAO;
     private Mascota mascota;
@@ -71,6 +75,7 @@ public class FichaControlador implements Initializable {
         if (ContextoApp.getInstance().getDatos().containsKey("mascota")) {
             mascota = (Mascota) ContextoApp.getInstance().get("mascota");
             cargarFicha();
+            verTotales();
         }
     }
 
@@ -99,6 +104,19 @@ public class FichaControlador implements Initializable {
         lblTotalMascota.setText(String.format("Total facturado: %.2f €", total));
     }
 
+    private void verTotales() {
+        int numVisitas = 0;
+        double costeTotal = 0;
+        for (Mascota m : mascotaDAO.findAll()) {
+            numVisitas += m.getVisitas().size();
+            for (Visita visita : m.getVisitas()) {
+                costeTotal += visita.getImporte();
+            }
+        }
+        lblNumVisitas.setText("Número de visitas totales: " + numVisitas);
+        lblCosteTotal.setText(String.format("Coste total: %.2f €", costeTotal));
+    }
+
     private String fecha(LocalDate fecha) {
         return fecha == null ? "-" : fecha.format(formato);
     }
@@ -124,6 +142,7 @@ public class FichaControlador implements Initializable {
         mascotaDAO.agregarVisita(mascota, new Visita(null, fechaVisita.getValue(), txtMotivo.getText().trim(), importe));
         lblUltimaVisita.setText(fecha(mascota.getUltimaVisita()));
         actualizarTotalMascota();
+        verTotales();
 
         lblErrorVisita.setText("");
         fechaVisita.setValue(null);
