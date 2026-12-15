@@ -2,6 +2,8 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -31,6 +33,16 @@
       <VBox spacing="12.0" BorderPane.alignment="CENTER">
          <children>
             <Label styleClass="titulo" text="Listado de mascotas" />
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="cNombre" prefWidth="200.0" text="Nombre" />
+                <TableColumn fx:id="cEspecie" prefWidth="150.0" text="Especie" />
+                <TableColumn fx:id="cDueno" prefWidth="200.0" text="Dueño" />
+              </columns>
+              <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+              </columnResizePolicy>
+            </TableView>
          </children>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
