@@ -8,9 +8,12 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -22,6 +25,8 @@ public class FichaControlador implements Initializable {
 
     @FXML
     private Label lblTitulo;
+    @FXML
+    private TabPane pestanas;
     @FXML
     private Label lblNombre;
     @FXML
@@ -44,6 +49,14 @@ public class FichaControlador implements Initializable {
     private TableColumn<Visita, String> cImporte;
     @FXML
     private Label lblTotalMascota;
+    @FXML
+    private DatePicker fechaVisita;
+    @FXML
+    private TextField txtMotivo;
+    @FXML
+    private TextField txtImporte;
+    @FXML
+    private Label lblErrorVisita;
 
     private MascotaDAO mascotaDAO;
     private Mascota mascota;
@@ -88,6 +101,35 @@ public class FichaControlador implements Initializable {
 
     private String fecha(LocalDate fecha) {
         return fecha == null ? "-" : fecha.format(formato);
+    }
+
+    @FXML
+    public void registrarVisita(ActionEvent actionEvent) {
+        if (fechaVisita.getValue() == null || txtMotivo.getText().isBlank() || txtImporte.getText().isBlank()) {
+            lblErrorVisita.setText("La fecha, el motivo y el importe son obligatorios.");
+            return;
+        }
+        double importe;
+        try {
+            importe = Double.parseDouble(txtImporte.getText().replace(",", "."));
+        } catch (NumberFormatException e) {
+            lblErrorVisita.setText("El importe tiene que ser un número.");
+            return;
+        }
+        if (importe < 0) {
+            lblErrorVisita.setText("El importe no puede ser negativo.");
+            return;
+        }
+
+        mascotaDAO.agregarVisita(mascota, new Visita(null, fechaVisita.getValue(), txtMotivo.getText().trim(), importe));
+        lblUltimaVisita.setText(fecha(mascota.getUltimaVisita()));
+        actualizarTotalMascota();
+
+        lblErrorVisita.setText("");
+        fechaVisita.setValue(null);
+        txtMotivo.clear();
+        txtImporte.clear();
+        pestanas.getSelectionModel().selectFirst();
     }
 
     @FXML
