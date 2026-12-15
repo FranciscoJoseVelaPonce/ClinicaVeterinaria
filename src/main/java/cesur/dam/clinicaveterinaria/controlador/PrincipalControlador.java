@@ -1,5 +1,6 @@
 package cesur.dam.clinicaveterinaria.controlador;
 
+import cesur.dam.clinicaveterinaria.comun.Navegador;
 import cesur.dam.clinicaveterinaria.datos.DAO;
 import cesur.dam.clinicaveterinaria.modelo.Mascota;
 import cesur.dam.clinicaveterinaria.modelo.Visita;
@@ -109,5 +110,10 @@ public class PrincipalControlador implements Initializable {
         if (confirmacion.showAndWait().get() == ButtonType.OK) {
             mascotaDAO.delete(mascota);
         }
+    }
+
+    @FXML
+    public void nuevaMascota(ActionEvent actionEvent) {
+        Navegador.abrirVentana("alta-vista.fxml", "Alta de mascota");
     }
 }
