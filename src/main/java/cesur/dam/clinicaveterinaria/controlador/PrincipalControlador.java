@@ -4,8 +4,11 @@ import cesur.dam.clinicaveterinaria.datos.DAO;
 import cesur.dam.clinicaveterinaria.modelo.Mascota;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.transformation.FilteredList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -62,5 +65,22 @@ public class PrincipalControlador implements Initializable {
         String especie = choiceEspecie.getValue();
         filtradas.setPredicate(mascota -> mascota.getNombre().toLowerCase().contains(texto)
                 && (especie.equals("Todas") || mascota.getEspecie().equals(especie)));
+    }
+
+    @FXML
+    public void eliminarMascota(ActionEvent actionEvent) {
+        Mascota mascota = tabla.getSelectionModel().getSelectedItem();
+        if (mascota == null) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING, "Selecciona primero una mascota de la lista.");
+            aviso.initOwner(tabla.getScene().getWindow());
+            aviso.showAndWait();
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION, "¿Estás seguro de que quieres borrar a \"" + mascota.getNombre() + "\"?");
+        confirmacion.setHeaderText("Baja de mascota");
+        confirmacion.initOwner(tabla.getScene().getWindow());
+        if (confirmacion.showAndWait().get() == ButtonType.OK) {
+            mascotaDAO.delete(mascota);
+        }
     }
 }
